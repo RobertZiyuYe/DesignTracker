@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Ticket } from "@shared/schema";
-import Sidebar from "@/components/sidebar";
 import Header from "@/components/header";
+import HorizontalFilters from "@/components/horizontal-filters";
 import TicketCard from "@/components/ticket-card";
 import NewTicketModal from "@/components/new-ticket-modal";
 
@@ -60,16 +60,8 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen flex bg-gray-50">
-      <Sidebar
-        statusFilters={statusFilters}
-        setStatusFilters={setStatusFilters}
-        priorityFilters={priorityFilters}
-        setPriorityFilters={setPriorityFilters}
-        statusCounts={getStatusCounts()}
-      />
-      
-      <div className="flex-1 flex flex-col">
+    <div className="min-h-screen bg-gray-50">
+      <div className="flex flex-col">
         <Header
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
@@ -77,6 +69,14 @@ export default function Dashboard() {
           setViewMode={setViewMode}
           totalTickets={tickets?.length || 0}
           onNewTicket={() => setShowModal(true)}
+        />
+        
+        <HorizontalFilters
+          statusFilters={statusFilters}
+          setStatusFilters={setStatusFilters}
+          priorityFilters={priorityFilters}
+          setPriorityFilters={setPriorityFilters}
+          statusCounts={getStatusCounts()}
         />
         
         <main className="flex-1 p-6">
@@ -100,7 +100,7 @@ export default function Dashboard() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredTickets.map((ticket) => (
                 <TicketCard key={ticket.id} ticket={ticket} />
               ))}
