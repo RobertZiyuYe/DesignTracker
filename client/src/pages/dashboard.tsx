@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { Ticket } from "@shared/schema";
 import Header from "@/components/header";
 import HorizontalFilters from "@/components/horizontal-filters";
-import TicketCard from "@/components/ticket-card";
+import KanbanBoard from "@/components/kanban-board";
 import NewTicketModal from "@/components/new-ticket-modal";
 
 export default function Dashboard() {
@@ -80,32 +80,11 @@ export default function Dashboard() {
         />
         
         <main className="flex-1 p-6">
-          {filteredTickets.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-gray-400 text-6xl mb-4">
-                <i className="fas fa-ticket-alt"></i>
-              </div>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No tickets found</h3>
-              <p className="text-gray-600 mb-4">
-                {tickets?.length === 0 
-                  ? "Get started by creating your first design ticket."
-                  : "Try adjusting your search or filter criteria."
-                }
-              </p>
-              <button
-                onClick={() => setShowModal(true)}
-                className="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium"
-              >
-                Create New Ticket
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredTickets.map((ticket) => (
-                <TicketCard key={ticket.id} ticket={ticket} />
-              ))}
-            </div>
-          )}
+          <KanbanBoard
+            tickets={tickets || []}
+            filteredTickets={filteredTickets}
+            onNewTicket={() => setShowModal(true)}
+          />
         </main>
       </div>
       
